@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="DVDs Schedule">
+    <title>DVDs Schedule - Time & App Manager</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/png;base64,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">
+    <link rel="apple-touch-icon" href="data:image/png;base64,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">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            padding-top: 10px;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .header .subtitle {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+
+        .install-prompt {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .install-prompt.show {
+            display: flex;
+        }
+
+        .install-prompt p {
+            margin: 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .install-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 3px;
+            height: 25px;
+            background: #667eea;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 10px 15px;
+            font-size: 14px;
+            width: auto;
+        }
+
+        .schedule-item,
+        .app-item,
+        .reminder-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .item-info h3 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .item-info p {
+            color: #666;
+            font-size: 13px;
+            margin: 3px 0;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .usage-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .usage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50 0%, #FFC107 70%, #F44336 100%);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+            font-size: 13px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            display: none;
+            z-index: 1000;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .notification.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateX(-50%) translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.success {
+            border-left: 4px solid #4CAF50;
+        }
+
+        .notification.warning {
+            border-left: 4px solid #FFC107;
+        }
+
+        .notification.danger {
+            border-left: 4px solid #F44336;
+        }
+
+        .day-selector {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+
+        .day-chip {
+            padding: 10px 5px;
+            background: #e0e0e0;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .day-chip.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+
+        .offline-indicator {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #F44336;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: none;
+            z-index: 999;
+        }
+
+        .offline-indicator.show {
+            display: block;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+            padding: 10px 0;
+        }
+
+        .bottom-nav.show {
+            display: block;
+        }
+
+        .nav-items {
+            display: flex;
+            justify-content: space-around;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 5px 10px;
+            color: #999;
+            cursor: pointer;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            margin-bottom: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="install-prompt" id="installPrompt">
+        <p>📱 Install DVDs Schedule on your phone!</p>
+        <button class="install-btn" id="installButton">Install</button>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>⏰ DVDs Schedule</h1>
+            <p class="subtitle">Your Personal Time & App Manager</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('timetable')">📅 Schedule</button>
+            <button class="tab-btn" onclick="switchTab('apps')">📱 Apps</button>
+            <button class="tab-btn" onclick="switchTab('reminders')">🔔 Alerts</button>
+            <button class="tab-btn" onclick="switchTab('stats')">📊 Stats</button>
+        </div>
+
+        <!-- Timetable Tab -->
+        <div id="timetable" class="tab-content active">
+            <h2 class="section-title">Create Schedule</h2>
+            
+            <form id="scheduleForm">
+                <div class="form-group">
+                    <label>Activity Name</label>
+                    <input type="text" id="activityName" placeholder="e.g., Morning Exercise, Study" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Time</label>
+                        <input type="time" id="startTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>End Time</label>
+                        <input type="time" id="endTime" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Days</label>
+                    <div class="day-selector">
+                        <div class="day-chip" data-day="Mon">M</div>
+                        <div class="day-chip" data-day="Tue">T</div>
+                        <div class="day-chip" data-day="Wed">W</div>
+                        <div class="day-chip" data-day="Thu">T</div>
+                        <div class="day-chip" data-day="Fri">F</div>
+                        <div class="day-chip" data-day="Sat">S</div>
+                        <div class="day-chip" data-day="Sun">S</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Notes (Optional)</label>
+                    <textarea id="activityNotes" rows="2" placeholder="Add details..."></textarea>
+                </div>
+
+                <button type="submit" class="btn">Add Schedule</button>
+            </form>
+
+            <div style="margin-top: 25px;">
+                <h2 class="section-title">Your Schedules</h2>
+                <div id="scheduleItems"></div>
+            </div>
+        </div>
+
+        <!-- App Limits Tab -->
+        <div id="apps" class="tab-content">
+            <h2 class="section-title">Set App Limit</h2>
+            
+            <form id="appLimitForm">
+                <div class="form-group">
+                    <label>App Name</label>
+                    <input type="text" id="appName" placeholder="e.g., Instagram, YouTube" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Daily Limit (min)</label>
+                        <input type="number" id="dailyLimit" min="1" placeholder="30" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Usage (min)</label>
+                        <input type="number" id="currentUsage" min="0" value="0" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Alert Threshold</label>
+                    <select id="alertThreshold">
+                        <option value="50">50% of limit</option>
+                        <option value="75">75% of limit</option>
+                        <option value="90" selected>90% of limit</option>
+                        <option value="100">100% of limit</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Add App</button>
+            </form>
+
+            <div style="margin-top: 25px;">
+                <h2 class="section-title">Monitored Apps</h2>
+                <div id="appItems"></div>
+            </div>
+        </div>
+
+        <!-- Reminders Tab -->
+        <div id="reminders" class="tab-content">
+            <h2 class="section-title">Create Reminder</h2>
+            
+            <form id="reminderForm">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="reminderTitle" placeholder="e.g., Take a break" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="time" id="reminderTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Repeat</label>
+                        <select id="reminderRepeat">
+                            <option value="once">Once</option>
+                            <option value="daily">Daily</option>
+                            <option value="weekdays">Weekdays</option>
+                            <option value="weekends">Weekends</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="reminderMessage" rows="2" placeholder="Reminder message..."></textarea>
+                </div>
+
+                <button type="submit" class="btn">Create Reminder</button>
+            </form>
+
+            <div style="margin-top: 25px;">
+                <h2 class="section-title">Active Reminders</h2>
+                <div id="reminderItems"></div>
+            </div>
+        </div>
+
+        <!-- Statistics Tab -->
+        <div id="stats" class="tab-content">
+            <h2 class="section-title">Statistics</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalSchedules">0</h3>
+                    <p>Schedules</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalApps">0</h3>
+                    <p>Apps</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalReminders">0</h3>
+                    <p>Reminders</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="avgAppUsage">0</h3>
+                    <p>Avg Usage</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Backup & Restore</label>
+                <div style="display: grid; gap: 10px;">
+                    <button class="btn" onclick="exportData()">📥 Export Data</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📤 Import Data</button>
+                    <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    <div id="offlineIndicator" class="offline-indicator">📡 Offline</div>
+
+    <div class="bottom-nav show" id="bottomNav">
+        <div class="nav-items">
+            <div class="nav-item active" onclick="switchTab('timetable')">
+                <div class="nav-icon">📅</div>
+                <div>Schedule</div>
+            </div>
+            <div class="nav-item" onclick="switchTab('apps')">
+                <div class="nav-icon">📱</div>
+                <div>Apps</div>
+            </div>
+            <div class="nav-item" onclick="switchTab('reminders')">
+                <div class="nav-icon">🔔</div>
+                <div>Alerts</div>
+            </div>
+            <div class="nav-item" onclick="switchTab('stats')">
+                <div class="nav-icon">📊</div>
+                <div>Stats</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
